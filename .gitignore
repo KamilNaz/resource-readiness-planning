@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+*.egg-info/
+dist/
+build/
+
+# Jupyter
+.ipynb_checkpoints
+
+# Data
+data/raw/*.csv
+data/raw/*.xlsx
+data/processed/*.csv
+*.png
+*.jpg
+*.pdf
+
+# Reports
+reports/*.pdf
+reports/*.html
+reports/*.xlsx
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Secrets
+config/credentials.yaml
+*.key

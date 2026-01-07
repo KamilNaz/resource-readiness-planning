@@ -1,0 +1,173 @@
+# Resource Planning Constraints Configuration
+# Author: Kamil Nazaruk
+
+# Shift Scheduling Constraints
+shifts:
+  # Shift definitions
+  definitions:
+    - shift_id: DAY
+      name: Day Shift
+      start_time: "07:00"
+      end_time: "19:00"
+      duration_hours: 12
+
+    - shift_id: NIGHT
+      name: Night Shift
+      start_time: "19:00"
+      end_time: "07:00"
+      duration_hours: 12
+
+  # Minimum staffing requirements per shift
+  minimum_staff:
+    DAY: 12
+    NIGHT: 10
+
+  # Maximum consecutive shifts
+  max_consecutive: 5
+
+  # Minimum rest between shifts (hours)
+  min_rest_hours: 11
+
+# Skills Requirements
+skills:
+  required_per_shift:
+    medic: 2
+    communications: 3
+    security: 4
+    logistics: 2
+    leadership: 1
+
+  # Skill substitution rules
+  substitutions:
+    - primary: medic
+      substitute: emergency_medical_tech
+      proficiency_required: 0.8
+
+    - primary: communications
+      substitute: it_specialist
+      proficiency_required: 0.7
+
+# Personnel Constraints
+personnel:
+  # Maximum work hours per week
+  max_weekly_hours: 60
+
+  # Maximum work hours per month
+  max_monthly_hours: 220
+
+  # Minimum rest days per month
+  min_rest_days: 8
+
+  # Maximum overtime hours per month
+  max_overtime_hours: 40
+
+  # Mandatory rest after consecutive duty
+  rest_after_consecutive:
+    5_days: 2  # 2 days rest after 5 consecutive
+    7_days: 3  # 3 days rest after 7 consecutive
+
+# Rotation Fairness
+fairness:
+  # Rotation equity target (0-1)
+  equity_target: 0.90
+
+  # Weekend duty distribution
+  weekend_rotation: true
+  max_weekends_per_month: 2
+
+  # Holiday duty rotation
+  holiday_rotation: true
+  max_holidays_per_year: 3
+
+# Readiness Requirements
+readiness:
+  # Minimum team readiness score
+  team_minimum: 85.0
+
+  # Minimum personnel per readiness level
+  fully_ready_minimum: 60  # percentage
+
+  # Critical positions that must be filled
+  critical_positions:
+    - team_leader
+    - shift_supervisor
+    - medic
+    - communications_lead
+
+# Workload Limits
+workload:
+  # Burnout risk thresholds
+  burnout_thresholds:
+    low: 30
+    medium: 60
+    high: 80
+    critical: 90
+
+  # Maximum workload index
+  max_workload_index: 85
+
+  # Workload variance target (lower is better)
+  variance_target: 0.15
+
+# Scenario-Specific Constraints
+scenarios:
+  peacetime:
+    min_readiness: 80
+    max_workload: 70
+    rotation_frequency: normal
+
+  elevated_alert:
+    min_readiness: 90
+    max_workload: 85
+    rotation_frequency: accelerated
+    reserve_activation: 20  # percentage
+
+  crisis_response:
+    min_readiness: 95
+    max_workload: 95
+    rotation_frequency: emergency
+    reserve_activation: 100
+
+# Optimization Parameters
+optimization:
+  # Objective weights
+  weights:
+    minimize_cost: 0.30
+    maximize_readiness: 0.40
+    fairness: 0.20
+    preference_satisfaction: 0.10
+
+  # Penalty costs
+  penalties:
+    understaffing: 1000
+    overtime: 50
+    preference_mismatch: 5
+    unfair_rotation: 10
+    skill_shortage: 500
+    burnout_risk: 200
+
+  # Planning horizon
+  planning_horizon_days: 90
+
+  # Optimization time limit (seconds)
+  time_limit: 300
+
+# Reporting
+reporting:
+  # KPIs to track
+  key_metrics:
+    - team_readiness_score
+    - individual_readiness_average
+    - rotation_equity_score
+    - workload_variance
+    - burnout_risk_count
+    - overtime_hours
+    - staffing_shortfalls
+    - skills_coverage
+
+  # Alert thresholds
+  alerts:
+    team_readiness_below: 85
+    burnout_high_risk_above: 5  # number of personnel
+    rotation_inequity_above: 0.20
+    staffing_shortage: true
